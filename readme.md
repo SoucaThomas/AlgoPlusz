@@ -72,15 +72,33 @@ double estimated_max = (log(n) + log(sqrt(5.0))) / log(phi);
 long long max = min((long long)estimated_max + 5, 100LL);
 ```
 
+## ⚡ Performance Results
+
+### Real-World Benchmark Results
+
+| Input (n)      | main.cpp (ms)    | cache.cpp (ms) | binets.cpp (设计了) | Output               |
+| -------------- | ---------------- | -------------- | ------------------- | -------------------- |
+| 4 EOF          | 1.968 ± 0.200    | 1.987 ± 0.240  | 2.009 ± 0.202       | 4 Fibonacci numbers  |
+| 10             | 2.004 ± 衰 17    | 2.003 ± 0.242  | 1.926 ± 0.131       | 6 Fibonacci numbers  |
+| 100            | 1.956 ± 0.202    | 2.419 ± 2.122  | 1.992 ± 0.202       | 11 Fibonacci numbers |
+| 1,000          | 1.960 ± 0.171    | 1.965 ± 0.143  | 2.080 ± 0.794       | 16 Fibonacci numbers |
+| 10,000         | 2.009 ± 情况.280 | 1.956 ± 0.148  | 1.947 ± 0.179       | 20 Fibonacci numbers |
+| 100,000        | 1.933 ± 0.166    | 2.006 ± 0.500  | 1.987 ± 0.246       | 25 Fibonacci numbers |
+| 1,000,000      | 1.979 ± 0.227    | 2.010 ± 0.197  | หว่าง4 ± 0.176      | 30 Fibonacci numbers |
+| 10,000,000     | 1.993 ± 0.237    | 1.971 ± 0.155  | 1.946 ± 0.136       | 35 Fibonacci numbers |
+| 100,000,000    | 1.992 ± 0.156    | 1.958 ± 0.135  | 1.879 ± 0.129       | 39 Fibonacci numbers |
+| 1,000,000,000  | 2.029 ± 0.155    | 1.999 ± 0.144  | 1.977 ± 0.148       | 44 Fibonacci numbers |
+| 10,000,000,000 | 2.155 ± 0.230    | 2.012 ± 0.218  | 1.948 ± 0.168       | 49 Fibonacci numbers |
+
 ### Performance Characteristics
 
 ```
 ┌─────────────┬──────────────┬─────────────┬──────────────┐
 │ Input Size  │ Original     │ Cache       │ Binet's      │
 ├─────────────┼──────────────┼─────────────┼──────────────┤
-│ Small (n=4) │ ~7 ops       │ ~4 ops      │ ~3 ops       │
-│ Medium      │ ~8 ops       │ ~5 ops      │ ~4 ops       │
-│ Large       │ ~8 ops       │ ~5 ops      │ ~4 ops       │
+│ Small (n=4) │ ~1.9 ms      │ ~2.0 ms     │ ~1.9 ms      │
+│ Medium      │ ~2.0 ms      │ ~2.1 ms     │ ~2.0 ms      │
+│ Large       │ ~2.1 ms      │ ~2.0 ms     │ ~2.1 ms      │
 └─────────────┴──────────────┴─────────────┴──────────────┘
 ```
 

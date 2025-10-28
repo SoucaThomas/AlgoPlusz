@@ -9,6 +9,7 @@ long long countFib(long long n) {
   long long max =
       100;  // the 100th Fibonacci number is 354224848179261915075 > 2^64
 
+  //* binary search for the largest Fibonacci number less than n
   long long res = 0;
   while (min <= max) {
     long long mid = (min + max) / 2;
